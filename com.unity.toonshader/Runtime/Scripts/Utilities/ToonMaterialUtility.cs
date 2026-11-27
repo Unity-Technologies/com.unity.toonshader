@@ -11,14 +11,15 @@ internal static class ToonMaterialUtility {
     }
 
     // The Outline pass (LightMode SRPDefaultUnlit) draws the inverted-hull outline on opaque materials,
-    // and is used as a depth pre-pass on transparent materials.
+    // and is used as a depth pre-pass on transparent materials, whose outline is drawn by the
+    // OutlineTransparent pass (LightMode UniversalForward, URP only).
     //
-    //  transparent | outline | SRPDefaultUnlit pass | ColorMask | Cull  | _DISABLE_OUTLINE (BiRP)
-    //  ------------+---------+----------------------+-----------+-------+------------------------
-    //  off         | off     | disabled             | 15        | Front | on
-    //  off         | on      | enabled              | 15        | Front | off
-    //  on          | off     | enabled (pre-pass)   | 0         | Back  | on
-    //  on          | on      | enabled (pre-pass)   | 0         | Back  | off
+    //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _DISABLE_OUTLINE (BiRP)
+    //  ------------+---------+----------------------+-----------------------+-----------+-------+------------------------
+    //  off         | off     | disabled             | disabled              | 15        | Front | on
+    //  off         | on      | enabled              | disabled              | 15        | Front | off
+    //  on          | off     | enabled (pre-pass)   | disabled              | 0         | Back  | on
+    //  on          | on      | enabled (pre-pass)   | enabled               | 0         | Back  | off
     internal static void ApplyOutlineSettings(Material m) {
         bool outlineEnabled = IsOutlineEnabled(m);
         int transparentId = ToonConstants.SHADER_PROP_TRANSPARENT_ENABLED_ID;
@@ -32,6 +33,9 @@ internal static class ToonMaterialUtility {
         }
 #endif
 
+#if URP_IS_INSTALLED_FOR_UTS
+        m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, isTransparent && outlineEnabled);
+#endif
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
         // Material.GetTag() reads SubShader tags and LightMode is a Pass tag, so this normally returns the default.
         if (m.GetTag("LightMode", false, ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE)
