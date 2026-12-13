@@ -41,7 +41,11 @@ inline void InitializeStandardLitSurfaceDataUTS(float2 uv, out SurfaceData outSu
     // half4 albedoAlpha = SampleAlbedoAlpha(uv, TEXTURE2D_ARGS(_BaseMap, sampler_BaseMap));
     half4 albedoAlpha = half4(1.0, 1.0, 1.0, 1.0);
 
+#if UNITY_VERSION >= 60070000
+    outSurfaceData.alpha = AlphaDiscard(UseSmoothnessTextureAlbedoChannelA() ? _BaseColor.a : albedoAlpha.a * _BaseColor.a, _Cutoff);
+#else
     outSurfaceData.alpha = Alpha(albedoAlpha.a, _BaseColor, _Cutoff);
+#endif
 
     half4 specGloss = SampleMetallicSpecGloss(uv, albedoAlpha.a);
     outSurfaceData.albedo = albedoAlpha.rgb * _BaseColor.rgb;
@@ -55,9 +59,15 @@ inline void InitializeStandardLitSurfaceDataUTS(float2 uv, out SurfaceData outSu
 #endif
 
     outSurfaceData.smoothness = specGloss.a;
+#if UNITY_VERSION >= 60070000
+    outSurfaceData.normalTS = SampleNormal(uv);
+    outSurfaceData.occlusion = SampleOcclusion(uv);
+    outSurfaceData.emission = SampleEmission(uv);
+#else
     outSurfaceData.normalTS = SampleNormal(uv, TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpScale);
     outSurfaceData.occlusion = SampleOcclusion(uv);
     outSurfaceData.emission = SampleEmission(uv, _EmissionColor.rgb, TEXTURE2D_ARGS(_EmissionMap, sampler_EmissionMap));
+#endif
 }
 
 half3 GlobalIlluminationUTS_Deprecated_Deprecated(BRDFData brdfData, half3 bakedGI, half occlusion, half3 normalWS,
