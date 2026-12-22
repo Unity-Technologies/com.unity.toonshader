@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.FilmInternalUtilities;
 using Unity.Rendering.Toon;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -233,10 +232,6 @@ internal abstract class RenderPipelineConverterContainer {
     public void AddMaterialToScrollview(Material material) {
         Label item = new Label(material.name);
         UTS3Converter.scrollView.Add(item);
-    }
-
-    protected void SendAnalyticsEvent() {
-        AnalyticsSender.SendEventInEditor(new ToonShaderAnalytics.ConvertEvent(GetType().Name));
     }
 
 //----------------------------------------------------------------------------------------------------------------------

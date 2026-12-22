@@ -13,7 +13,6 @@ internal sealed class HdrpUTS3toIntegratedUTS3Converter : RenderPipelineConverte
 
     public override void Convert() {
         CommonConvert();
-        SendAnalyticsEvent();
     }
 
     public override void PostConverting() {
