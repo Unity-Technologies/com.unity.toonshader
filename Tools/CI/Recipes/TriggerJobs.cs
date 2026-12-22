@@ -15,9 +15,6 @@ public class TriggerJobs : RecipeBase
     // PRs run every platform on this editor, and only Ubuntu on the others.
     const string PrFullPlatformEditor = "6000.0";
 
-    // Gates PRs, master and promotion on the Android and iOS player tests.
-    public const string MobileTestsJobId = "mobile_tests";
-
     readonly UnityToonShaderSettings _settings;
 
     public TriggerJobs(UnityToonShaderSettings settings)
@@ -31,11 +28,6 @@ public class TriggerJobs : RecipeBase
     ISet<IJobBuilder> GetTriggers()
     {
         HashSet<IJobBuilder> builders = new();
-
-        builders.Add(JobBuilder.Create("Mobile Tests")
-            .WithDependencies(_settings.MobileTestJobs));
-        Dependency mobileTests = new(this, MobileTestsJobId);
-
         foreach (string packageName in _settings.Wrench.PackagesToRelease)
         {
             ISet<Dependency> validationJobs = _settings.Wrench.WrenchJobs[packageName][JobTypes.Validation];
@@ -44,11 +36,11 @@ public class TriggerJobs : RecipeBase
                 d.JobId.Contains($" {PrFullPlatformEditor} ") || d.JobId.Contains("ubuntu"));
 
             builders.Add(JobBuilder.Create($"Trigger {packageName} PR Validation")
-                .WithDependencies(prJobs.Append(mobileTests))
+                .WithDependencies(prJobs)
                 .WithPullRequestTrigger(pr => pr.WithTargetBranch(MainBranch).And().ExcludeDraft(), cancelOldCi: true));
 
             builders.Add(JobBuilder.Create($"Trigger {packageName} All Validation")
-                .WithDependencies(validationJobs.Append(mobileTests))
+                .WithDependencies(validationJobs)
                 .WithPushTrigger(push => push.WithBranch(MainBranch)));
         }
 

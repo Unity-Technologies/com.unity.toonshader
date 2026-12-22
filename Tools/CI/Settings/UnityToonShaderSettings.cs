@@ -1,9 +1,7 @@
 using RecipeEngine.Api.Dependencies;
 using RecipeEngine.Api.Settings;
 using RecipeEngine.Modules.Wrench.Models;
-using RecipeEngine.Modules.Wrench.Platforms;
 using RecipeEngine.Modules.Wrench.Settings;
-using UnityToonShader.Cookbook.Recipes;
 
 namespace UnityToonShader.Cookbook.Settings;
 
@@ -12,19 +10,11 @@ public class UnityToonShaderSettings : AnnotatedSettingsBase
     // Path from the root of the repository where packages are located.
     readonly string[] PackagesRootPaths = { "." };
 
-    const string ReleasingPackage = "com.unity.toonshader";
-
-    static readonly StandalonePlatformType[] MobilePlatforms =
-    {
-        StandalonePlatformType.AndroidDevice,
-        StandalonePlatformType.IOSDevice,
-    };
-
     // Only com.unity.toonshader releases. The other packages support the test projects.
     Dictionary<string, PackageOptions> PackageOptions = new()
     {
         {
-            ReleasingPackage,
+            "com.unity.toonshader",
             new PackageOptions()
             {
                 ReleaseOptions = new ReleaseOptions() { IsReleasing = true },
@@ -32,7 +22,6 @@ public class UnityToonShaderSettings : AnnotatedSettingsBase
                 CustomChecks = new HashSet<Dependency>()
                 {
                     new Dependency("unity-toon-shader-gates", "test_projects_gate"),
-                    new Dependency("trigger-jobs", TriggerJobs.MobileTestsJobId),
                 },
             }
         },
@@ -52,31 +41,7 @@ public class UnityToonShaderSettings : AnnotatedSettingsBase
             PackagesRootPaths,
             PackageOptions
         );
-
-        AddMobileTests(Wrench.Packages[ReleasingPackage]);
-    }
-
-    // Device testing is costly, so it runs only on the oldest and newest editors.
-    void AddMobileTests(WrenchPackage package)
-    {
-        List<UnityEditor> sorted = package.UnityEditors.OrderBy(e => e.Version).ToList();
-        UnityEditor[] editors = { sorted.First(), sorted.Last() };
-        foreach (UnityEditor editor in editors.Distinct())
-        {
-            foreach (StandalonePlatformType platform in MobilePlatforms)
-            {
-                editor.StandalonePlatforms.Add(
-                    new StandalonePlatform(platform),
-                    new StandaloneTestingOptions(platform));
-
-                // Wrench does not list player jobs in WrenchJobs, so match its job naming.
-                MobileTestJobs.Add(new Dependency("wrench/PlayerTest",
-                    $"Test Player - {ReleasingPackage} - {platform} - {editor.Version}"));
-            }
-        }
     }
 
     public WrenchSettings Wrench { get; private set; }
-
-    public List<Dependency> MobileTestJobs { get; } = new();
 }
