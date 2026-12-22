@@ -1,6 +1,10 @@
+{% metadata_file .yamato/UnityToonShader.metafile %}
+
 # Creates a GitHub prerelease with the package published by Wrench.
+---
+
 prerelease:
-  name: Create a prerelease UnityToonShader
+  name: Create a prerelease {{ yamato_name }}
   agent:
     type: Unity::VM
     image: package-ci/ubuntu-22.04:v4

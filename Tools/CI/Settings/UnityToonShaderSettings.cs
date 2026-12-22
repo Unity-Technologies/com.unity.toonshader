@@ -31,7 +31,7 @@ public class UnityToonShaderSettings : AnnotatedSettingsBase
                 PackJobOptions = new PackJobOptions() { PackWithPvp = true },
                 CustomChecks = new HashSet<Dependency>()
                 {
-                    new Dependency("unity-toon-shader-test-projects", "test_trigger"),
+                    new Dependency("unity-toon-shader-gates", "test_projects_gate"),
                     new Dependency("trigger-jobs", TriggerJobs.MobileTestsJobId),
                 },
             }
