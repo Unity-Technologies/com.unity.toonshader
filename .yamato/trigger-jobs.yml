@@ -4,9 +4,17 @@
 ###                                                 ###
 #######################################################
 # Source: UnityToonShader.Cookbook.Recipes.TriggerJobs
+mobile_tests:
+  name: Mobile Tests
+  dependencies:
+  - path: .yamato/wrench/player-test.yml#test_player_-_com_unity_toonshader_-_androiddevice_-_6000_0
+  - path: .yamato/wrench/player-test.yml#test_player_-_com_unity_toonshader_-_androiddevice_-_7000_1
+  - path: .yamato/wrench/player-test.yml#test_player_-_com_unity_toonshader_-_iosdevice_-_6000_0
+  - path: .yamato/wrench/player-test.yml#test_player_-_com_unity_toonshader_-_iosdevice_-_7000_1
 trigger_com_unity_toonshader_all_validation:
   name: Trigger com.unity.toonshader All Validation
   dependencies:
+  - path: .yamato/trigger-jobs.yml#mobile_tests
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_macos13
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_ubuntu2204
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_win10
@@ -27,6 +35,7 @@ trigger_com_unity_toonshader_all_validation:
 trigger_com_unity_toonshader_pr_validation:
   name: Trigger com.unity.toonshader PR Validation
   dependencies:
+  - path: .yamato/trigger-jobs.yml#mobile_tests
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_macos13
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_ubuntu2204
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_win10

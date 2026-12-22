@@ -377,6 +377,7 @@ publish_toonshader:
 toonshader_custom_checks:
   name: toonshader Custom Checks
   dependencies:
+  - path: .yamato/trigger-jobs.yml#mobile_tests
   - path: .yamato/unity-toon-shader-test-projects.yml#test_trigger
   metadata:
     Job Maintainers: '#release-management'
