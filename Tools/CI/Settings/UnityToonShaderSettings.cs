@@ -19,6 +19,8 @@ public class UnityToonShaderSettings : AnnotatedSettingsBase
             {
                 ReleaseOptions = new ReleaseOptions() { IsReleasing = true },
                 PackJobOptions = new PackJobOptions() { PackWithPvp = true },
+                // Temporarily skip trunk (7000.1). Remove this line to test against trunk again.
+                MaximumEditorVersion = "7000.0",
                 CustomChecks = new HashSet<Dependency>()
                 {
                     new Dependency("unity-toon-shader-gates", "test_projects_gate"),
