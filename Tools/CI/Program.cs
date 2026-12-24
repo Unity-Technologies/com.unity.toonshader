@@ -1,4 +1,5 @@
 ﻿using UnityToonShader.Cookbook.Settings;
+using UnityToonShader.Cookbook.Transformers;
 using RecipeEngine;
 using RecipeEngine.Modules.Wrench.Helpers;
 
@@ -15,6 +16,7 @@ public static class Program
             .Create()
             .ScanAll()
             .WithWrenchModule(settings.Wrench)
+            .WithJobTransformer(new ShortPlatformNames())
             .GenerateAsync().Result;
         return engine;
     }
