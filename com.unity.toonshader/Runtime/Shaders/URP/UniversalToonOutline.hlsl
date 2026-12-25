@@ -21,7 +21,7 @@ struct VertexOutput {
     UNITY_VERTEX_OUTPUT_STEREO
 };
 
-VertexOutput vert(VertexInput v) {
+VertexOutput vertOutline(VertexInput v, float widthScale) {
     VertexOutput o = (VertexOutput)0;
 
     UNITY_SETUP_INSTANCE_ID(v);
@@ -40,9 +40,8 @@ VertexOutput vert(VertexInput v) {
     float4 _BakedNormal_var = (tex2Dlod(_BakedNormal, float4(TRANSFORM_TEX(Set_UV0, _BakedNormal), 0.0, 0)) * 2 - 1);
     float3 _BakedNormalDir = normalize(mul(_BakedNormal_var.rgb, tangentTransform));
     //end
-    float Set_Outline_Width = (_Outline_Width * 0.001 * smoothstep(_Farthest_Distance, _Nearest_Distance,
+    float Set_Outline_Width = widthScale * (_Outline_Width * 0.001 * smoothstep(_Farthest_Distance, _Nearest_Distance,
         distance(objPos.rgb, _WorldSpaceCameraPos)) * _Outline_Sampler_var.rgb).r;
-    Set_Outline_Width *= (1.0f - _ZOverDrawMode);
     //v.2.0.7.5
     float4 _ClipCameraPos = mul(UNITY_MATRIX_VP, float4(_WorldSpaceCameraPos.xyz, 1));
     //v.2.0.7
@@ -68,12 +67,7 @@ VertexOutput vert(VertexInput v) {
     return o;
 }
 
-float4 frag(VertexOutput i) : SV_Target {
-    //v.2.0.5
-    if (_ZOverDrawMode > 0.99f)
-    {
-        return float4(1.0f, 1.0f, 1.0f, 1.0f); // but nothing should be drawn except Z value as colormask is set to 0
-    }
+float4 fragOutline(VertexOutput i) : SV_Target {
     _Color = _BaseColor;
     float4 objPos = mul(GetObjectToWorldMatrix(), float4(0, 0, 0, 1));
     //v.2.0.9
@@ -114,6 +108,30 @@ float4 frag(VertexOutput i) : SV_Target {
     float4 Set_Outline_Color = lerp(float4(_Is_BlendBaseColor_var, Set_Clipping),
         float4((_OutlineTex_var.rgb * _Outline_Color.rgb * lightColor), Set_Clipping), _Is_OutlineTex);
     return Set_Outline_Color;
+#endif
+}
+
+VertexOutput vertOutlineSRPDefaultUnlit(VertexInput v) {
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
+    return vertOutline(v, 0); //depth pre-pass
+#else
+    return vertOutline(v, 1); //opaque outline
+#endif
+}
+
+float4 fragOutlineSRPDefaultUnlit(VertexOutput i) : SV_Target {
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
+    return float4(1.0f, 1.0f, 1.0f, 1.0f); //depth pre-pass
+#else
+    return fragOutline(i); //opaque outline
+#endif
+}
+
+VertexOutput vertOutlineUniversalForward(VertexInput v) {
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
+    return vertOutline(v, 1); //transparent outline
+#else
+    return (VertexOutput)0; //opaque: draw nothing
 #endif
 }
 
