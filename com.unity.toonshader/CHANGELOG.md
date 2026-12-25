@@ -1,17 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
-### Added
-* feat: draw outlines on transparent materials in URP (#903)
-
-### Fixed
-* fix: allow Outline foldout in inspector when transparent mode is enabled (#811)
-
-### Upgrade notes
-* Run **Window > Rendering > Unity Toon Material Upgrader** after updating. In URP, transparent materials with an outline width are not rendered correctly until they are upgraded.
-* After upgrading, transparent materials draw their outline unless **Outline** is turned off in the material.
-
 ## [0.16.1-preview] - 2026-10-31
 
 ### Fixed
