@@ -2,6 +2,11 @@
 
 uniform float4 _LightColor0; // this is not set in c# code ?
 
+// The Outline pass (SRPDefaultUnlit) of a transparent material only writes depth for the unexpanded mesh.
+#if defined(_UTS_TRANSPARENT) && !defined(_UTS_OUTLINE_FOR_TRANSPARENT)
+    #define UTS_OUTLINE_DEPTH_PREPASS
+#endif
+
 struct VertexInput {
     float4 vertex : POSITION;
     float3 normal : NORMAL;
@@ -27,10 +32,9 @@ VertexOutput vert(VertexInput v) {
     UNITY_SETUP_INSTANCE_ID(v);
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-#ifdef _UTS_OUTLINE_FOR_TRANSPARENT
+#if defined(_UTS_OUTLINE_FOR_TRANSPARENT) && !defined(_UTS_TRANSPARENT)
     // Opaque materials draw their outline in the SRPDefaultUnlit pass. A degenerate output draws nothing.
-    if (_ZOverDrawMode < 0.5f)
-        return o;
+    return o;
 #endif
 
     o.uv0 = v.texcoord0;
@@ -46,10 +50,11 @@ VertexOutput vert(VertexInput v) {
     float4 _BakedNormal_var = (tex2Dlod(_BakedNormal, float4(TRANSFORM_TEX(Set_UV0, _BakedNormal), 0.0, 0)) * 2 - 1);
     float3 _BakedNormalDir = normalize(mul(_BakedNormal_var.rgb, tangentTransform));
     //end
+#ifdef UTS_OUTLINE_DEPTH_PREPASS
+    float Set_Outline_Width = 0;
+#else
     float Set_Outline_Width = (_Outline_Width * 0.001 * smoothstep(_Farthest_Distance, _Nearest_Distance,
         distance(objPos.rgb, _WorldSpaceCameraPos)) * _Outline_Sampler_var.rgb).r;
-#ifndef _UTS_OUTLINE_FOR_TRANSPARENT
-    Set_Outline_Width *= (1.0f - _ZOverDrawMode);
 #endif
     //v.2.0.7.5
     float4 _ClipCameraPos = mul(UNITY_MATRIX_VP, float4(_WorldSpaceCameraPos.xyz, 1));
@@ -77,12 +82,8 @@ VertexOutput vert(VertexInput v) {
 }
 
 float4 frag(VertexOutput i) : SV_Target {
-#ifndef _UTS_OUTLINE_FOR_TRANSPARENT
-    //v.2.0.5
-    if (_ZOverDrawMode > 0.99f)
-    {
-        return float4(1.0f, 1.0f, 1.0f, 1.0f); // but nothing should be drawn except Z value as colormask is set to 0
-    }
+#ifdef UTS_OUTLINE_DEPTH_PREPASS
+    return float4(1.0f, 1.0f, 1.0f, 1.0f); // but nothing should be drawn except Z value as colormask is set to 0
 #endif
     _Color = _BaseColor;
     float4 objPos = mul(GetObjectToWorldMatrix(), float4(0, 0, 0, 1));

@@ -14,12 +14,12 @@ internal static class ToonMaterialUtility {
     // Outline on transparent materials (URP only): drawn by the "OutlineTransparent" pass (LightMode UniversalForward),
     // while the SRPDefaultUnlit pass becomes a depth pre-pass.
     //
-    //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _DISABLE_OUTLINE (BiRP)
-    //  ------------+---------+----------------------+-----------------------+-----------+-------+------------------------
-    //  off         | off     | disabled             | disabled              | 15        | Front | on
-    //  off         | on      | enabled              | disabled              | 15        | Front | off
-    //  on          | off     | enabled (pre-pass)   | disabled              | 0         | Back  | on
-    //  on          | on      | enabled (pre-pass)   | enabled               | 0         | Back  | off
+    //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _UTS_TRANSPARENT (URP) | _DISABLE_OUTLINE (BiRP)
+    //  ------------+---------+----------------------+-----------------------+-----------+-------+------------------------+------------------------
+    //  off         | off     | disabled             | disabled              | 15        | Front | off                    | on
+    //  off         | on      | enabled              | disabled              | 15        | Front | off                    | off
+    //  on          | off     | enabled (pre-pass)   | disabled              | 0         | Back  | on                     | on
+    //  on          | on      | enabled (pre-pass)   | enabled               | 0         | Back  | on                     | off
     internal static void ApplyOutlineSettings(Material m) {
         bool outlineEnabled = IsOutlineEnabled(m);
         int transparentId = ToonConstants.SHADER_PROP_TRANSPARENT_ENABLED_ID;
@@ -34,6 +34,11 @@ internal static class ToonMaterialUtility {
 #endif
 
 #if URP_IS_INSTALLED_FOR_UTS
+        if (isTransparent) {
+            m.EnableKeyword(ToonConstants.SHADER_KEYWORD_TRANSPARENT);
+        } else {
+            m.DisableKeyword(ToonConstants.SHADER_KEYWORD_TRANSPARENT);
+        }
         m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, isTransparent && outlineEnabled);
 #endif
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
