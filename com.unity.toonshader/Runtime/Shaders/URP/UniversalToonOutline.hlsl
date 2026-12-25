@@ -119,7 +119,7 @@ VertexOutput vertSRPDefaultUnlit(VertexInput v) {
 #endif
 }
 
-float4 frag(VertexOutput i) : SV_Target {
+float4 fragSRPDefaultUnlit(VertexOutput i) : SV_Target {
 #ifdef _UTS_OUTLINE_DEPTH_PREPASS
     return float4(1.0f, 1.0f, 1.0f, 1.0f);
 #else

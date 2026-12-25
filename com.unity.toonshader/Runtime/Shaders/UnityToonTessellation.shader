@@ -1316,7 +1316,7 @@ Shader "Toon/Toon (Tessellation)" {
             HLSLPROGRAM
             #pragma target 2.0
             #pragma vertex vertSRPDefaultUnlit
-            #pragma fragment frag
+            #pragma fragment fragSRPDefaultUnlit
 
 
             //V.2.0.4
