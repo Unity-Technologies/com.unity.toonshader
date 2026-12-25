@@ -19,19 +19,18 @@ internal static class ToonMaterialUtility {
     //  off         | on      | enabled              | 15        | Front | off
     //  on          | off     | enabled (pre-pass)   | 0         | Back  | on
     //  on          | on      | enabled (pre-pass)   | 0         | Back  | off
-    //
-    // The pass state (URP/HDRP) and the keyword (Built-in) are both written regardless of the installed
-    // pipeline packages, so they stay consistent when the project switches pipelines.
     internal static void ApplyOutlineSettings(Material m) {
         bool outlineEnabled = IsOutlineEnabled(m);
         int transparentId = ToonConstants.SHADER_PROP_TRANSPARENT_ENABLED_ID;
         bool isTransparent = m.HasProperty(transparentId) && (int)m.GetFloat(transparentId) != 0;
 
+#if !(URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS)
         if (outlineEnabled) {
             m.DisableKeyword(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
         } else {
             m.EnableKeyword(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
         }
+#endif
 
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
         // Material.GetTag() reads SubShader tags and LightMode is a Pass tag, so this normally returns the default.
