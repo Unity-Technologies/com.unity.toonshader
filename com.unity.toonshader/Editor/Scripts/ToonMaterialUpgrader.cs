@@ -64,7 +64,6 @@ internal class ToonMaterialUpgrader : EditorWindow {
         for (int i = 0; i < m_materials.Count; i++) {
             Material mat = m_materials[i];
             UpgradeMaterial(mat);
-            EditorUtility.SetDirty(mat);
             processedCount++;
         }
         AssetDatabase.SaveAssets();

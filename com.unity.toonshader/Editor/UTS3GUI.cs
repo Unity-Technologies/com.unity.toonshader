@@ -1189,10 +1189,9 @@ namespace UnityEditor.Rendering.Toon {
                     break;
             }
 
-            SetupTransparentModeForOutline(material, transparencyEnabled == UTS_TransparentMode.On);
-
             ShaderPropertiesGUI(materialEditor, material, props);
 
+            ToonMaterialUtility.ApplyOutlineSettings(material);
             ApplyRenderingPerChennelsSetting(material);
             ApplyClippingMode(material);
             ApplyStencilMode(material);
@@ -2085,55 +2084,15 @@ namespace UnityEditor.Rendering.Toon {
 
 
 
-        internal static void SetupTransparentModeForOutline(Material material, bool isTransparent) {
-            
-
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-            string srpDefaultLightModeTag = material.GetTag("LightMode", false, ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE);
-            
-            if (srpDefaultLightModeTag != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) 
-                return;
-#endif
-            
-            const string OUTLINE_COLOR_MASK = "_SPRDefaultUnlitColorMask";
-            const string OUTLINE_CULL_MODE = "_SRPDefaultUnlitColMode";
-
-            if (isTransparent) {
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-                material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, true);
-#endif
-                MaterialSetInt(material, OUTLINE_COLOR_MASK, 0); //Don't write to the render target
-                MaterialSetInt(material, OUTLINE_CULL_MODE, (int)CullingMode.Backface);
-            } else {
-                MaterialSetInt(material, OUTLINE_COLOR_MASK, 15); //0xFF: presumably write to RGBA channels ?
-                MaterialSetInt(material, OUTLINE_CULL_MODE, (int)CullingMode.Frontface);
-            }
-        }
-        
-        
         void GUI_Outline(Material material) {
-            
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-            bool isOutlineEnabled = material.GetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE);
-#else
-            const string kDisableOutlineKeyword = "_DISABLE_OUTLINE";
-            bool isOutlineEnabled = !material.IsKeywordEnabled(kDisableOutlineKeyword);
-#endif
+            bool isOutlineEnabled = ToonMaterialUtility.IsOutlineEnabled(material);
 
             EditorGUI.BeginChangeCheck();
             const string OUTLINE_LABEL = "Outline";
             isOutlineEnabled = EditorGUILayout.Toggle(OUTLINE_LABEL, isOutlineEnabled);
             if (EditorGUI.EndChangeCheck()) {
                 m_MaterialEditor.RegisterPropertyChangeUndo(OUTLINE_LABEL);
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-                material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, isOutlineEnabled);
-#else
-                if (isOutlineEnabled) {
-                    material.DisableKeyword(kDisableOutlineKeyword);
-                } else {
-                    material.EnableKeyword(kDisableOutlineKeyword);
-                }
-#endif
+                material.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_ENABLED_ID, isOutlineEnabled ? 1.0f : 0.0f);
             }
 
             EditorGUI.indentLevel++;

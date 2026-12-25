@@ -1,4 +1,4 @@
-//Auto-generated on Tue Oct 27 15:35:15 UTC 2026
+//Auto-generated on Fri Dec 25 04:06:44 UTC 2026
 Shader "Toon/Toon (Tessellation)" {
     Properties
     {
@@ -188,6 +188,7 @@ Shader "Toon/Toon (Tessellation)" {
 
         // Outline Properties
         //Outline
+        [HideInInspector] _OutlineEnabled ("Outline Enabled", Float) = 1
         [KeywordEnum(NML,POS)] _OUTLINE("OUTLINE MODE", Float) = 0
         _Outline_Width ("Outline_Width", Float ) = 0
         _Farthest_Distance ("Farthest_Distance", Float ) = 100
