@@ -12,7 +12,7 @@ metal_platform:
 win_test_platform: 
   name: win test
   type: Unity::VM::GPU
-  image: automation-tooling/win10-22H2-unity:v2
+  image: automation-tooling/win10-22H2-unity:v2.9555747
   model: rtx4070
   flavor: b1.large
 
