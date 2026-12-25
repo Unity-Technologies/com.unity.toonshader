@@ -67,9 +67,9 @@
         UTR_VERSION: current
     commands:
       -  rmdir /s /q "TestProjects/{{ project_name }}"
-      -  git config --local core.symlinks true
-      -  git config --global core.symlinks true
-      -  git checkout -f 
+      -  git config --local core.symlinks false
+      -  git checkout -f
+      -  powershell -NoProfile -ExecutionPolicy Bypass -File .yamato/scripts/symlinks-to-junctions.ps1 "TestProjects/{{ project_name }}"
       -  curl -s https://artifactory.prd.it.unity3d.com/artifactory/unity-tools-local/utr-standalone/utr.bat --output TestProjects/{{ project_name }}/utr.bat
       -  choco install unity-downloader-cli -y -s https://artifactory.prd.it.unity3d.com/artifactory/api/nuget/unity-choco-local
       -  cd TestProjects/{{ project_name }} && unity-downloader-cli -u {{ unity_editor.version }} -c editor -c il2cpp  --wait --published-only
