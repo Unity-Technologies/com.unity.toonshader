@@ -13,6 +13,7 @@ internal static class ToonMaterialEditorUtility {
         MigrateOutlineEnabled(m);
         ToonMaterialUtility.ApplyOutlineSettings(m);
         SetMaterialVersion(m, ToonEditorConstants.CUR_MATERIAL_VERSION);
+        EditorUtility.SetDirty(m);
     }
 
     internal static void ApplyRenderPipelineKeyword(Material m) {
