@@ -111,7 +111,7 @@ float4 fragOutline(VertexOutput i) : SV_Target {
 #endif
 }
 
-VertexOutput vert(VertexInput v) {
+VertexOutput vertSRPDefaultUnlit(VertexInput v) {
 #ifdef _UTS_OUTLINE_DEPTH_PREPASS
     return vertOutline(v, 0);
 #else
@@ -127,10 +127,7 @@ float4 frag(VertexOutput i) : SV_Target {
 #endif
 }
 
-// Vertex entry point of the OutlineTransparent pass (UniversalForward), which draws the outline when the
-// Outline pass is a depth pre-pass. ApplyOutlineSettings disables this pass on opaque materials;
-// the degenerate output covers materials it has not been applied to (old or script-created).
-VertexOutput vertTransparentOutline(VertexInput v) {
+VertexOutput vertUniversalForward(VertexInput v) {
 #ifdef _UTS_OUTLINE_DEPTH_PREPASS
     return vertOutline(v, 1);
 #else

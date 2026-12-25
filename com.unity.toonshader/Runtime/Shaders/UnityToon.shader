@@ -1177,7 +1177,7 @@ Shader "Toon/Toon" {
 
             HLSLPROGRAM
             #pragma target 2.0
-            #pragma vertex vert
+            #pragma vertex vertSRPDefaultUnlit
             #pragma fragment frag
 
 
@@ -1226,7 +1226,7 @@ Shader "Toon/Toon" {
 
             HLSLPROGRAM
             #pragma target 2.0
-            #pragma vertex vertTransparentOutline
+            #pragma vertex vertUniversalForward
             #pragma fragment fragOutline
 
             #pragma multi_compile _IS_OUTLINE_CLIPPING_NO _IS_OUTLINE_CLIPPING_YES
