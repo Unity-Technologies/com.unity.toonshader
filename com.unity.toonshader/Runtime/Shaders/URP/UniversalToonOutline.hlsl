@@ -121,9 +121,9 @@ VertexOutput vertOutlineSRPDefaultUnlit(VertexInput v) {
 
 float4 fragOutlineSRPDefaultUnlit(VertexOutput i) : SV_Target {
 #ifdef _UTS_OUTLINE_TRANSPARENT_MODE
-    return float4(1.0f, 1.0f, 1.0f, 1.0f);
+    return float4(1.0f, 1.0f, 1.0f, 1.0f); //depth pre-pass
 #else
-    return fragOutline(i);
+    return fragOutline(i); //opaque outline
 #endif
 }
 
