@@ -96,7 +96,6 @@ internal sealed class BuiltInUTS2toIntegratedConverter : RenderPipelineConverter
 
     public override void Convert() {
         ConvertBuiltInUTS2Materials(m_materialGuids);
-        SendAnalyticsEvent();
     }
 
     public override void PostConverting() {

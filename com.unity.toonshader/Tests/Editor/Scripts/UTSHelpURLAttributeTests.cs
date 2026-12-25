@@ -1,7 +1,6 @@
 using NUnit.Framework;
 using Unity.Rendering.Toon;
 using System.Collections;
-using Unity.FilmInternalUtilities.Editor;
 using UnityEngine.TestTools;
 
 namespace Unity.ToonShader.EditorTests {

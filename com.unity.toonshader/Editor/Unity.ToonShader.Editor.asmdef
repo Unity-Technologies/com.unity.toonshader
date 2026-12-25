@@ -5,9 +5,7 @@
         "Unity.Toonshader",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Core.Editor",
-        "Unity.RenderPipelines.HighDefinition.Runtime",
-        "Unity.FilmInternalUtilities",
-        "Unity.FilmInternalUtilities.Editor"
+        "Unity.RenderPipelines.HighDefinition.Runtime"
     ],
     "includePlatforms": [
         "Editor"

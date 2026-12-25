@@ -13,7 +13,6 @@ internal sealed class UniversalUTS2toIntegratedUTS3Converter : RenderPipelineCon
 
     public override void Convert() {
         CommonConvert();
-        SendAnalyticsEvent();
     }
 
     public override void PostConverting() {

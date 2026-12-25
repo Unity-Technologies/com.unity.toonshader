@@ -39,17 +39,6 @@
       "source": "builtin",
       "dependencies": {}
     },
-    "com.unity.film-internal-utilities": {
-      "version": "0.20.0-preview",
-      "depth": 1,
-      "source": "registry",
-      "dependencies": {
-        "com.unity.timeline": "1.2.18",
-        "com.unity.modules.uielements": "1.0.0",
-        "com.unity.modules.imageconversion": "1.0.0"
-      },
-      "url": "https://packages.unity.com"
-    },
     "com.unity.graph-authoring": {
       "version": "1.0.0",
       "depth": 2,
@@ -190,17 +179,6 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.unity.timeline": {
-      "version": "6.6.0",
-      "depth": 2,
-      "source": "builtin",
-      "dependencies": {
-        "com.unity.modules.director": "1.0.0",
-        "com.unity.modules.animation": "1.0.0",
-        "com.unity.modules.audio": "1.0.0",
-        "com.unity.modules.particlesystem": "1.0.0"
-      }
-    },
     "com.unity.toon-graphics-test": {
       "version": "file:../../../com.unity.toon-graphics-test",
       "depth": 0,
@@ -220,7 +198,6 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.unity.film-internal-utilities": "0.20.0-preview",
         "com.unity.render-pipelines.core": "17.0.3"
       }
     },
