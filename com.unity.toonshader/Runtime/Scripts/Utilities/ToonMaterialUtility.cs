@@ -13,8 +13,8 @@ internal static class ToonMaterialUtility {
     // The Outline pass (LightMode SRPDefaultUnlit) draws the inverted-hull outline on opaque materials,
     // and is used as a depth pre-pass on transparent materials.
     //
-    //  transparent | outline | SRPDefaultUnlit pass | ColorMask | Cull  | _DISABLE_OUTLINE
-    //  ------------+---------+----------------------+-----------+-------+-----------------
+    //  transparent | outline | SRPDefaultUnlit pass | ColorMask | Cull  | _DISABLE_OUTLINE (BiRP)
+    //  ------------+---------+----------------------+-----------+-------+------------------------
     //  off         | off     | disabled             | 15        | Front | on
     //  off         | on      | enabled              | 15        | Front | off
     //  on          | off     | enabled (pre-pass)   | 0         | Back  | on
