@@ -10,9 +10,9 @@ internal static class ToonMaterialUtility {
         return !m.HasProperty(id) || m.GetFloat(id) != 0;
     }
 
-    // The Outline pass (LightMode SRPDefaultUnlit) draws the inverted-hull outline on opaque materials,
-    // and is used as a depth pre-pass on transparent materials, whose outline is drawn by the
-    // OutlineTransparent pass (LightMode UniversalForward, URP only).
+    // Outline on opaque materials: drawn by the "Outline" pass (LightMode SRPDefaultUnlit).
+    // Outline on transparent materials (URP only): drawn by the "OutlineTransparent" pass (LightMode UniversalForward),
+    // while the SRPDefaultUnlit pass becomes a depth pre-pass.
     //
     //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _DISABLE_OUTLINE (BiRP)
     //  ------------+---------+----------------------+-----------------------+-----------+-------+------------------------
