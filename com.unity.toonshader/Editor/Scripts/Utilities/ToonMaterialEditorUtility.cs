@@ -48,6 +48,7 @@ internal static class ToonMaterialEditorUtility {
         if (!m.HasProperty(ToonConstants.SHADER_PROP_OUTLINE_ENABLED_ID))
             return;
 
+        //Built-in RP case
         bool outlineEnabled = !m.IsKeywordEnabled(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
 
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
