@@ -33,19 +33,18 @@ internal static class ToonMaterialUtility {
             m.EnableKeyword(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
         }
 
-        const string OUTLINE_LIGHT_MODE = ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE;
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
         // Material.GetTag() reads SubShader tags and LightMode is a Pass tag, so this normally returns the default.
-        if (m.GetTag("LightMode", false, OUTLINE_LIGHT_MODE) != OUTLINE_LIGHT_MODE)
+        if (m.GetTag("LightMode", false, ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE)
             return;
 #endif
 
         if (isTransparent) {
-            m.SetShaderPassEnabled(OUTLINE_LIGHT_MODE, true);
+            m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, true);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, 0);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Back);
         } else {
-            m.SetShaderPassEnabled(OUTLINE_LIGHT_MODE, outlineEnabled);
+            m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, outlineEnabled);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, (int)ColorWriteMask.All);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Front);
         }
