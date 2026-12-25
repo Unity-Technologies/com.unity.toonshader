@@ -12,8 +12,8 @@ metal_platform:
 win_test_platform: 
   name: win test
   type: Unity::VM::GPU
-  image: graphics-foundation/win10-dxr:stable
-  model: gtx1080
+  image: package-ci/win10:v4
+  model: rtx2080
   flavor: b1.large
 
 osx_test_projects:
