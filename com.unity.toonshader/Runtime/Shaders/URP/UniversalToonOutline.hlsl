@@ -112,7 +112,7 @@ float4 fragOutline(VertexOutput i) : SV_Target {
 }
 
 VertexOutput vertSRPDefaultUnlit(VertexInput v) {
-#ifdef _UTS_OUTLINE_DEPTH_PREPASS
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
     return vertOutline(v, 0);
 #else
     return vertOutline(v, 1);
@@ -120,7 +120,7 @@ VertexOutput vertSRPDefaultUnlit(VertexInput v) {
 }
 
 float4 fragSRPDefaultUnlit(VertexOutput i) : SV_Target {
-#ifdef _UTS_OUTLINE_DEPTH_PREPASS
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
     return float4(1.0f, 1.0f, 1.0f, 1.0f);
 #else
     return fragOutline(i);
@@ -128,7 +128,7 @@ float4 fragSRPDefaultUnlit(VertexOutput i) : SV_Target {
 }
 
 VertexOutput vertUniversalForward(VertexInput v) {
-#ifdef _UTS_OUTLINE_DEPTH_PREPASS
+#ifdef _UTS_OUTLINE_TRANSPARENT_MODE
     return vertOutline(v, 1);
 #else
     return (VertexOutput)0;

@@ -1322,7 +1322,7 @@ Shader "Toon/Toon (Tessellation)" {
             //V.2.0.4
             #pragma multi_compile _IS_OUTLINE_CLIPPING_NO _IS_OUTLINE_CLIPPING_YES
             #pragma multi_compile _OUTLINE_NML _OUTLINE_POS
-            #pragma shader_feature_local _ _UTS_OUTLINE_DEPTH_PREPASS
+            #pragma shader_feature_local _ _UTS_OUTLINE_TRANSPARENT_MODE
             // Outline is implemented in UniversalToonOutline.hlsl.
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -1369,7 +1369,7 @@ Shader "Toon/Toon (Tessellation)" {
 
             #pragma multi_compile _IS_OUTLINE_CLIPPING_NO _IS_OUTLINE_CLIPPING_YES
             #pragma multi_compile _OUTLINE_NML _OUTLINE_POS
-            #pragma shader_feature_local _ _UTS_OUTLINE_DEPTH_PREPASS
+            #pragma shader_feature_local _ _UTS_OUTLINE_TRANSPARENT_MODE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 

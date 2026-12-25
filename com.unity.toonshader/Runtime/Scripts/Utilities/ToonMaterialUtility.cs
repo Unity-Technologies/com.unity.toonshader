@@ -14,12 +14,12 @@ internal static class ToonMaterialUtility {
     // Outline on transparent materials (URP only): drawn by the "OutlineTransparent" pass (LightMode UniversalForward),
     // while the SRPDefaultUnlit pass becomes a depth pre-pass.
     //
-    //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _UTS_OUTLINE_DEPTH_PREPASS (URP) | _DISABLE_OUTLINE (BiRP)
-    //  ------------+---------+----------------------+-----------------------+-----------+-------+----------------------------------+------------------------
-    //  off         | off     | disabled             | disabled              | 15        | Front | off                              | on
-    //  off         | on      | enabled              | disabled              | 15        | Front | off                              | off
-    //  on          | off     | enabled (pre-pass)   | disabled              | 0         | Back  | on                               | on
-    //  on          | on      | enabled (pre-pass)   | enabled               | 0         | Back  | on                               | off
+    //  transparent | outline | SRPDefaultUnlit pass | UniversalForward pass | ColorMask | Cull  | _UTS_OUTLINE_TRANSPARENT_MODE (URP) | _DISABLE_OUTLINE (BiRP)
+    //  ------------+---------+----------------------+-----------------------+-----------+-------+-------------------------------------+------------------------
+    //  off         | off     | disabled             | disabled              | 15        | Front | off                                 | on
+    //  off         | on      | enabled              | disabled              | 15        | Front | off                                 | off
+    //  on          | off     | enabled (pre-pass)   | disabled              | 0         | Back  | on                                  | on
+    //  on          | on      | enabled (pre-pass)   | enabled               | 0         | Back  | on                                  | off
     internal static void ApplyOutlineSettings(Material m) {
         bool outlineEnabled = IsOutlineEnabled(m);
         int transparentId = ToonConstants.SHADER_PROP_TRANSPARENT_ENABLED_ID;
@@ -43,7 +43,7 @@ internal static class ToonMaterialUtility {
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, true);
 #if URP_IS_INSTALLED_FOR_UTS
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, outlineEnabled);
-            m.EnableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
+            m.EnableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_TRANSPARENT_MODE);
 #endif
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, 0);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Back);
@@ -51,7 +51,7 @@ internal static class ToonMaterialUtility {
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, outlineEnabled);
 #if URP_IS_INSTALLED_FOR_UTS
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, false);
-            m.DisableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
+            m.DisableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_TRANSPARENT_MODE);
 #endif
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, (int)ColorWriteMask.All);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Front);
