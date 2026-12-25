@@ -16,6 +16,12 @@ trigger_com_unity_toonshader_all_validation:
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_7_-_macos13arm
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_7_-_ubuntu2204
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_7_-_win10
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_0_-_macos13arm
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_0_-_ubuntu2204
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_0_-_win10
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_1_-_macos13arm
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_1_-_ubuntu2204
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_1_-_win10
   triggers:
     expression: push.branch eq "master"
 trigger_com_unity_toonshader_pr_validation:
@@ -26,6 +32,8 @@ trigger_com_unity_toonshader_pr_validation:
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_0_-_win10
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_3_-_ubuntu2204
   - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_6000_7_-_ubuntu2204
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_0_-_ubuntu2204
+  - path: .yamato/wrench/validation-jobs.yml#validate_-_toonshader_-_7000_1_-_ubuntu2204
   triggers:
     expression: |-
       pull_request.target eq "master" AND
