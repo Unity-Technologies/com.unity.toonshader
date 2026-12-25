@@ -33,14 +33,6 @@ internal static class ToonMaterialUtility {
         }
 #endif
 
-#if URP_IS_INSTALLED_FOR_UTS
-        if (isTransparent) {
-            m.EnableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
-        } else {
-            m.DisableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
-        }
-        m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, isTransparent && outlineEnabled);
-#endif
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
         // Material.GetTag() reads SubShader tags and LightMode is a Pass tag, so this normally returns the default.
         if (m.GetTag("LightMode", false, ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE)
@@ -49,10 +41,18 @@ internal static class ToonMaterialUtility {
 
         if (isTransparent) {
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, true);
+#if URP_IS_INSTALLED_FOR_UTS
+            m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, outlineEnabled);
+            m.EnableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
+#endif
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, 0);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Back);
         } else {
             m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, outlineEnabled);
+#if URP_IS_INSTALLED_FOR_UTS
+            m.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_TRANSPARENT_OUTLINE, false);
+            m.DisableKeyword(ToonConstants.SHADER_KEYWORD_OUTLINE_DEPTH_PREPASS);
+#endif
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_COLOR_MASK_ID, (int)ColorWriteMask.All);
             m.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_CULL_MODE_ID, (int)CullMode.Front);
         }
