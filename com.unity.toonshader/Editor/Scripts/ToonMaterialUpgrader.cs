@@ -114,7 +114,7 @@ internal class ToonMaterialUpgrader : EditorWindow {
 
 //----------------------------------------------------------------------------------------------------------------------
     private void UpgradeMaterial(Material m) {
-        ToonMaterialEditorUtility.ApplyRenderPipelineKeyword(m);
+        ToonMaterialEditorUtility.UpgradeMaterial(m);
     }
 
 //----------------------------------------------------------------------------------------------------------------------

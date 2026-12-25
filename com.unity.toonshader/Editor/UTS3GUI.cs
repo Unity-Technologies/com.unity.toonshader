@@ -15,7 +15,7 @@ namespace UnityEditor.Rendering.Toon {
         {
             base.AssignNewShaderToMaterial(material, oldShader, newShader);
             
-            ToonMaterialEditorUtility.ApplyRenderPipelineKeyword(material);
+            ToonMaterialEditorUtility.UpgradeMaterial(material);
         }
 
         
@@ -372,7 +372,7 @@ namespace UnityEditor.Rendering.Toon {
         internal static void UpdateVersionInMaterial(Material material) {
             MaterialSetInt(material, ShaderPropIsUnityToonShader, 1);
             
-            ToonMaterialEditorUtility.ApplyRenderPipelineKeyword(material);
+            ToonMaterialEditorUtility.UpgradeMaterial(material);
         }
 
 
