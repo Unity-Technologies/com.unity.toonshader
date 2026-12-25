@@ -383,7 +383,8 @@ internal sealed class BuiltInUTS2toIntegratedConverter : RenderPipelineConverter
                 UTS3GUI.MaterialSetInt(material, UTS3GUI.ShaderPropTransparentEnabled, 1);
             }
 
-            UTS3GUI.SetupTransparentModeForOutline(material, transparentMode);
+            ToonMaterialEditorUtility.MigrateOutlineEnabled(material);
+            UTS3GUI.ApplyOutlineSettings(material);
 
             SetCullingMode(material);
             int autoRenderQueue = renderQueueInMaterial == -1 ? 1 : 0;

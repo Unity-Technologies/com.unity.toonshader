@@ -1189,10 +1189,9 @@ namespace UnityEditor.Rendering.Toon {
                     break;
             }
 
-            SetupTransparentModeForOutline(material, transparencyEnabled == UTS_TransparentMode.On);
-
             ShaderPropertiesGUI(materialEditor, material, props);
 
+            ApplyOutlineSettings(material);
             ApplyRenderingPerChennelsSetting(material);
             ApplyClippingMode(material);
             ApplyStencilMode(material);
@@ -2085,55 +2084,72 @@ namespace UnityEditor.Rendering.Toon {
 
 
 
-        internal static void SetupTransparentModeForOutline(Material material, bool isTransparent) {
-            
+        internal static bool IsOutlineEnabled(Material material) {
+            int id = ToonConstants.SHADER_PROP_OUTLINE_ENABLED_ID;
+            return !material.HasProperty(id) || material.GetFloat(id) != 0;
+        }
+
+        // The single place that turns (outline on/off, transparent) into the material's outline pass setup.
+        // The Outline pass (LightMode SRPDefaultUnlit) is shared: opaque materials use it for the inverted-hull
+        // outline, transparent materials use it as a depth pre-pass (ColorMask 0, not inflated).
+        //
+        //  transparent | outline | SRPDefaultUnlit pass | ColorMask | Cull  | _DISABLE_OUTLINE
+        //  ------------+---------+----------------------+-----------+-------+-----------------
+        //  off         | on      | enabled              | 15        | Front | off
+        //  off         | off     | disabled             | 15        | Front | on
+        //  on          | on      | enabled (pre-pass)   | 0         | Back  | off
+        //  on          | off     | enabled (pre-pass)   | 0         | Back  | on
+        //
+        // Both the pass state (URP/HDRP) and the keyword (Built-in) are written regardless of which pipeline
+        // packages are installed, so they stay consistent when the project switches pipelines.
+        internal static void ApplyOutlineSettings(Material material) {
+            bool outlineEnabled = IsOutlineEnabled(material);
+            bool isTransparent = material.HasProperty(ShaderPropTransparentEnabled)
+                && MaterialGetInt(material, ShaderPropTransparentEnabled) == (int)UTS_TransparentMode.On;
+
+            if (outlineEnabled) {
+                material.DisableKeyword(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
+            } else {
+                material.EnableKeyword(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
+            }
 
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
+            // Kept from the former SetupTransparentModeForOutline(): Material.GetTag() looks up SubShader tags, and
+            // LightMode is a Pass tag, so this normally returns the default value. If the active SubShader does
+            // declare a different LightMode, leave the pre-pass/outline mask and cull alone as before, and only
+            // apply the on/off state to the pass, as the Outline checkbox used to do.
             string srpDefaultLightModeTag = material.GetTag("LightMode", false, ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE);
-            
-            if (srpDefaultLightModeTag != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) 
+            if (srpDefaultLightModeTag != ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE) {
+                material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, outlineEnabled);
                 return;
+            }
 #endif
-            
+
             const string OUTLINE_COLOR_MASK = "_SPRDefaultUnlitColorMask";
             const string OUTLINE_CULL_MODE = "_SRPDefaultUnlitColMode";
 
             if (isTransparent) {
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
+                // Depth pre-pass: always on, no color writes.
                 material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, true);
-#endif
-                MaterialSetInt(material, OUTLINE_COLOR_MASK, 0); //Don't write to the render target
+                MaterialSetInt(material, OUTLINE_COLOR_MASK, 0);
                 MaterialSetInt(material, OUTLINE_CULL_MODE, (int)CullingMode.Backface);
             } else {
-                MaterialSetInt(material, OUTLINE_COLOR_MASK, 15); //0xFF: presumably write to RGBA channels ?
+                material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, outlineEnabled);
+                MaterialSetInt(material, OUTLINE_COLOR_MASK, 15); // RGBA
                 MaterialSetInt(material, OUTLINE_CULL_MODE, (int)CullingMode.Frontface);
             }
         }
-        
-        
+
+
         void GUI_Outline(Material material) {
-            
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-            bool isOutlineEnabled = material.GetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE);
-#else
-            const string kDisableOutlineKeyword = "_DISABLE_OUTLINE";
-            bool isOutlineEnabled = !material.IsKeywordEnabled(kDisableOutlineKeyword);
-#endif
+            bool isOutlineEnabled = IsOutlineEnabled(material);
 
             EditorGUI.BeginChangeCheck();
             const string OUTLINE_LABEL = "Outline";
             isOutlineEnabled = EditorGUILayout.Toggle(OUTLINE_LABEL, isOutlineEnabled);
             if (EditorGUI.EndChangeCheck()) {
                 m_MaterialEditor.RegisterPropertyChangeUndo(OUTLINE_LABEL);
-#if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-                material.SetShaderPassEnabled(ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE, isOutlineEnabled);
-#else
-                if (isOutlineEnabled) {
-                    material.DisableKeyword(kDisableOutlineKeyword);
-                } else {
-                    material.EnableKeyword(kDisableOutlineKeyword);
-                }
-#endif
+                material.SetFloat(ToonConstants.SHADER_PROP_OUTLINE_ENABLED_ID, isOutlineEnabled ? 1.0f : 0.0f);
             }
 
             EditorGUI.indentLevel++;

@@ -68,6 +68,11 @@ internal static class ToonConstants {
     //Outline
     internal const string SHADER_PROP_OUTLINE_MODE = "_OutlineMode";
     internal static readonly int SHADER_PROP_OUTLINE_MODE_ID = Shader.PropertyToID(SHADER_PROP_OUTLINE_MODE);
+
+    // Source of truth for whether the outline is on. Pass state and keyword are derived from it.
+    internal const string SHADER_PROP_OUTLINE_ENABLED = "_OutlineEnabled";
+    internal static readonly int SHADER_PROP_OUTLINE_ENABLED_ID = Shader.PropertyToID(SHADER_PROP_OUTLINE_ENABLED);
+    internal const string SHADER_KEYWORD_DISABLE_OUTLINE = "_DISABLE_OUTLINE"; // Built-in outline pass
     internal const string SHADER_PROP_OUTLINE_WIDTH = "_OutlineWidth";
     internal const string SHADER_PROP_OUTLINE_WIDTH_MAP = "_OutlineWidthMap";
     internal const string SHADER_PROP_OUTLINE_TEX = "_OutlineTex";
