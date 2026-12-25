@@ -52,7 +52,7 @@ internal static class ToonMaterialEditorUtility {
         bool outlineEnabled = !m.IsKeywordEnabled(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
 
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-        // SrpDefaultLit did not reflect user's choice. It was enabled on both
+        // SRPDefaultUnlit did not reflect user's choice. It was enabled on both
         // 1. outline during opaque, and
         // 2.transparent (with or without outline)
         bool isTransparent = m.HasProperty(UTS3GUI.ShaderPropTransparentEnabled)
