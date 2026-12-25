@@ -111,8 +111,6 @@ float4 fragOutline(VertexOutput i) : SV_Target {
 #endif
 }
 
-// Entry points of the Outline pass (SRPDefaultUnlit).
-// With _UTS_OUTLINE_DEPTH_PREPASS, it only writes depth for the unexpanded mesh (ColorMask 0).
 VertexOutput vert(VertexInput v) {
 #ifdef _UTS_OUTLINE_DEPTH_PREPASS
     return vertOutline(v, 0);
