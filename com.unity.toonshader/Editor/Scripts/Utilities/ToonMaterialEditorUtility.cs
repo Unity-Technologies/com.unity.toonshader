@@ -41,21 +41,17 @@ internal static class ToonMaterialEditorUtility {
         }
     }
 
-    // Materials older than ToonMaterialVersion.OutlineEnabledProperty stored the outline on/off state in the
-    // SRPDefaultUnlit pass state (URP/HDRP) or in the _DISABLE_OUTLINE keyword (Built-in).
-    // Copies that state into _OutlineEnabled. Does not change the pass state or the keyword.
+    // Copies the old outline state (SRPDefaultUnlit pass or _DISABLE_OUTLINE keyword) into _OutlineEnabled.
     internal static void MigrateOutlineEnabled(Material m) {
         if (GetMaterialVersion(m) >= (int)ToonMaterialVersion.OutlineEnabledProperty)
             return;
         if (!m.HasProperty(ToonConstants.SHADER_PROP_OUTLINE_ENABLED_ID))
             return;
 
-        // Built-in GUI wrote the keyword. URP/HDRP GUI never wrote it, so it is normally off there.
         bool outlineEnabled = !m.IsKeywordEnabled(ToonConstants.SHADER_KEYWORD_DISABLE_OUTLINE);
 
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
-        // URP/HDRP GUI wrote the pass state. Transparent materials had the pass forced on (depth pre-pass),
-        // so the pass state says nothing about the user's choice there: keep the keyword-based value.
+        // The pass was forced on for transparent materials, so it doesn't reflect the user's choice.
         bool isTransparent = m.HasProperty(UTS3GUI.ShaderPropTransparentEnabled)
             && UTS3GUI.MaterialGetInt(m, UTS3GUI.ShaderPropTransparentEnabled) == (int)UTS3GUI.UTS_TransparentMode.On;
         if (!isTransparent) {
