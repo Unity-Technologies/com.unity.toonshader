@@ -12,8 +12,8 @@ metal_platform:
 win_test_platform: 
   name: win test
   type: Unity::VM::GPU
-  image: build-system/unity-win10-22H2-vs2022-unity:v2.11250012
-  model: rtx2080
+  image: automation-tooling/win10-22H2-unity:v2
+  model: rtx4070
   flavor: b1.large
 
 osx_test_projects:
