@@ -36,12 +36,8 @@ internal static class ToonMaterialUtility {
         const string OUTLINE_LIGHT_MODE = ToonConstants.SHADER_LIGHT_MODE_NAME_FOR_OUTLINE;
 #if URP_IS_INSTALLED_FOR_UTS || HDRP_IS_INSTALLED_FOR_UTS
         // Material.GetTag() reads SubShader tags and LightMode is a Pass tag, so this normally returns the default.
-        // Kept from the former SetupTransparentModeForOutline(): if the active SubShader declares another
-        // LightMode, only apply the on/off state to the pass.
-        if (m.GetTag("LightMode", false, OUTLINE_LIGHT_MODE) != OUTLINE_LIGHT_MODE) {
-            m.SetShaderPassEnabled(OUTLINE_LIGHT_MODE, outlineEnabled);
+        if (m.GetTag("LightMode", false, OUTLINE_LIGHT_MODE) != OUTLINE_LIGHT_MODE)
             return;
-        }
 #endif
 
         if (isTransparent) {
