@@ -1,0 +1,10 @@
+{% metadata_file .yamato/UnityToonShader.metafile %}
+
+# Wrench kebab-cases the file names it depends on, so this file name is fixed.
+# Promotion depends on these jobs.
+---
+
+test_projects_gate:
+  name: Test Projects Gate for {{ yamato_name }}
+  dependencies:
+    - .yamato/{{ yamato_name }}-test-projects.yml#test_trigger
