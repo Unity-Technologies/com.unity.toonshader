@@ -11,7 +11,7 @@ internal static class ToonMaterialEditorUtility {
             return;
 
         MigrateOutlineEnabled(m);
-        UTS3GUI.ApplyOutlineSettings(m);
+        ToonMaterialUtility.ApplyOutlineSettings(m);
         SetMaterialVersion(m, ToonEditorConstants.CUR_MATERIAL_VERSION);
     }
 

@@ -384,7 +384,7 @@ internal sealed class BuiltInUTS2toIntegratedConverter : RenderPipelineConverter
             }
 
             ToonMaterialEditorUtility.MigrateOutlineEnabled(material);
-            UTS3GUI.ApplyOutlineSettings(material);
+            ToonMaterialUtility.ApplyOutlineSettings(material);
 
             SetCullingMode(material);
             int autoRenderQueue = renderQueueInMaterial == -1 ? 1 : 0;
